@@ -1,10 +1,11 @@
-import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { useState, useEffect, useMemo } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import PlayerTable from './PlayerTable';
 import PlayerModal from './PlayerModal';
 import EditModal from './EditModal';
 
 function StatsPage() {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [players, setPlayers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -15,8 +16,19 @@ function StatsPage() {
     totalPages: 0
   });
   const [sort, setSort] = useState({ field: 'hits', order: 'desc' });
-  const [selectedPlayer, setSelectedPlayer] = useState(null);
   const [editingPlayer, setEditingPlayer] = useState(null);
+
+  // Get selected player ID from URL
+  const selectedPlayerId = searchParams.get('player');
+
+  // Find selected player from loaded players, or fetch if needed
+  const selectedPlayer = useMemo(() => {
+    if (!selectedPlayerId) return null;
+    return players.find(p => p.id === parseInt(selectedPlayerId)) || null;
+  }, [selectedPlayerId, players]);
+
+  // Track if we need to fetch a specific player that's not in current page
+  const [fetchedPlayer, setFetchedPlayer] = useState(null);
 
   const fetchPlayers = async () => {
     setLoading(true);
@@ -49,6 +61,31 @@ function StatsPage() {
     }
   };
 
+  // Fetch specific player if selected but not in current page
+  useEffect(() => {
+    const fetchSpecificPlayer = async () => {
+      if (selectedPlayerId && !selectedPlayer && !loading) {
+        try {
+          const response = await fetch(`/api/players/${selectedPlayerId}`);
+          if (response.ok) {
+            const player = await response.json();
+            setFetchedPlayer(player);
+          }
+        } catch (err) {
+          console.error('Failed to fetch player:', err);
+        }
+      }
+    };
+    fetchSpecificPlayer();
+  }, [selectedPlayerId, selectedPlayer, loading]);
+
+  // Clear fetched player when URL changes to no player
+  useEffect(() => {
+    if (!selectedPlayerId) {
+      setFetchedPlayer(null);
+    }
+  }, [selectedPlayerId]);
+
   useEffect(() => {
     fetchPlayers();
   }, [pagination.page, sort]);
@@ -66,7 +103,14 @@ function StatsPage() {
   };
 
   const handlePlayerClick = (player) => {
-    setSelectedPlayer(player);
+    // Add player to URL history
+    setSearchParams({ player: player.id });
+  };
+
+  const handleCloseModal = () => {
+    // Remove player from URL (goes back in history conceptually, but we just clear the param)
+    setSearchParams({});
+    setFetchedPlayer(null);
   };
 
   const handleEditClick = (player, e) => {
@@ -92,6 +136,9 @@ function StatsPage() {
       alert('Error updating player: ' + err.message);
     }
   };
+
+  // Use fetched player if selected player not in current page
+  const displayPlayer = selectedPlayer || fetchedPlayer;
 
   return (
     <div className="stats-page-wrapper">
@@ -145,10 +192,10 @@ function StatsPage() {
           </>
         )}
 
-        {selectedPlayer && (
+        {displayPlayer && (
           <PlayerModal
-            player={selectedPlayer}
-            onClose={() => setSelectedPlayer(null)}
+            player={displayPlayer}
+            onClose={handleCloseModal}
           />
         )}
 

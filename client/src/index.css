@@ -502,7 +502,9 @@ th.sorted {
 dialog article {
   max-width: 600px;
   max-height: 80vh;
-  overflow-y: auto;
+  overflow-y: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
 /* Loading spinner */
@@ -525,6 +527,31 @@ dialog article {
 @keyframes spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+/* Wavy generating text */
+.generating-text {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  font-size: 1rem;
+  color: var(--pico-muted-color);
+  font-weight: 500;
+}
+
+.generating-text span {
+  display: inline-block;
+  animation: wave 1.5s ease-in-out infinite;
+}
+
+@keyframes wave {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
   }
 }
 
@@ -554,10 +581,18 @@ dialog article {
   font-weight: bold;
 }
 
-/* Description text */
+/* Description text - scrollable container */
+.description-container {
+  flex: 1;
+  overflow-y: auto;
+  max-height: 200px;
+  padding-right: 0.5rem;
+}
+
 .description {
   white-space: pre-wrap;
   line-height: 1.6;
+  margin: 0;
 }
 
 /* Pagination */
@@ -719,4 +754,12 @@ dialog[open] article {
 
 .image-attribution a {
   color: var(--pico-muted-color);
+}
+
+/* LLM description reference */
+.description-attribution {
+  font-size: 0.75rem;
+  color: var(--pico-muted-color);
+  margin-top: 0.5rem;
+  text-align: center;
 }
