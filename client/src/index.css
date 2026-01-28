@@ -1,0 +1,150 @@
+/* Pico CSS */
+@import '@picocss/pico/css/pico.min.css';
+
+/* Custom overrides */
+:root {
+  --pico-font-size: 16px;
+}
+
+/* Table improvements for stats */
+table {
+  font-size: 0.9rem;
+}
+
+th {
+  cursor: pointer;
+  user-select: none;
+}
+
+th.sortable:hover {
+  background-color: var(--pico-secondary-hover-background);
+}
+
+th.sorted {
+  background-color: var(--pico-primary-background);
+  color: var(--pico-primary-inverse);
+}
+
+/* Player row hover */
+tbody tr {
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+tbody tr:hover {
+  background-color: var(--pico-secondary-hover-background);
+}
+
+/* Modal improvements */
+dialog article {
+  max-width: 600px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+/* Loading spinner */
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--pico-secondary);
+  border-top-color: var(--pico-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Stats grid in modal */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 0.5rem;
+  background: var(--pico-card-background-color);
+  border-radius: var(--pico-border-radius);
+}
+
+.stat-item .label {
+  font-size: 0.75rem;
+  color: var(--pico-muted-color);
+  text-transform: uppercase;
+}
+
+.stat-item .value {
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+/* Description text */
+.description {
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+
+/* Pagination */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.pagination button {
+  width: auto;
+  margin: 0;
+}
+
+/* Edit form */
+.edit-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 1rem;
+}
+
+.edit-form label {
+  margin-bottom: 0;
+}
+
+.edit-form input {
+  margin-bottom: 0;
+}
+
+/* Cache indicator */
+.cache-indicator {
+  font-size: 0.8rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--pico-border-radius);
+  display: inline-block;
+  margin-bottom: 0.5rem;
+}
+
+.cache-indicator.fresh {
+  background-color: var(--pico-ins-color);
+  color: white;
+}
+
+.cache-indicator.stale {
+  background-color: var(--pico-mark-background-color);
+}
+
+.cache-indicator.new {
+  background-color: var(--pico-primary);
+  color: white;
+}
