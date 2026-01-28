@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 
-function EditModal({ player, onClose, onSave }) {
+function EditModal({ player, onClose, onSave, error }) {
   const dialogRef = useRef(null);
   const [formData, setFormData] = useState({
     position: player.position || '',
@@ -229,6 +229,10 @@ function EditModal({ player, onClose, onSave }) {
               />
             </label>
           </div>
+
+          {error && (
+            <p className="edit-error">{error}</p>
+          )}
 
           <footer style={{ marginTop: '1rem' }}>
             <button type="button" className="secondary" onClick={onClose}>

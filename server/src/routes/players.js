@@ -133,6 +133,11 @@ export default async function playerRoutes(fastify) {
     const { id } = request.params;
     const updates = request.body;
     
+    // Validate request body exists
+    if (!updates || typeof updates !== 'object') {
+      return reply.status(400).send({ error: 'Invalid request body' });
+    }
+    
     // Validate player exists
     const existingResult = await query(
       'SELECT * FROM players WHERE id = $1',
@@ -143,12 +148,15 @@ export default async function playerRoutes(fastify) {
       return reply.status(404).send({ error: 'Player not found' });
     }
     
-    // Build dynamic update query
-    const allowedFields = [
-      'position', 'games', 'at_bat', 'runs', 'hits', 'doubles',
+    // Define allowed fields with their types
+    const numericFields = [
+      'games', 'at_bat', 'runs', 'hits', 'doubles',
       'triples', 'home_runs', 'rbi', 'walks', 'strikeouts',
-      'stolen_bases', 'caught_stealing', 'avg', 'obp', 'slg', 'ops'
+      'stolen_bases', 'caught_stealing'
     ];
+    const decimalFields = ['avg', 'obp', 'slg', 'ops'];
+    const stringFields = ['position'];
+    const allowedFields = [...numericFields, ...decimalFields, ...stringFields];
     
     const setClauses = [];
     const values = [];
@@ -156,8 +164,25 @@ export default async function playerRoutes(fastify) {
     
     for (const field of allowedFields) {
       if (updates[field] !== undefined) {
+        const value = updates[field];
+        
+        // Type validation
+        if (numericFields.includes(field)) {
+          if (typeof value !== 'number' || !Number.isInteger(value) || value < 0) {
+            return reply.status(400).send({ error: `${field} must be a non-negative integer` });
+          }
+        } else if (decimalFields.includes(field)) {
+          if (typeof value !== 'number' || isNaN(value) || value < 0 || value > 2) {
+            return reply.status(400).send({ error: `${field} must be a number between 0 and 2` });
+          }
+        } else if (stringFields.includes(field)) {
+          if (typeof value !== 'string' || value.length > 10) {
+            return reply.status(400).send({ error: `${field} must be a string with max 10 characters` });
+          }
+        }
+        
         setClauses.push(`${field} = $${paramIndex}`);
-        values.push(updates[field]);
+        values.push(value);
         paramIndex++;
       }
     }

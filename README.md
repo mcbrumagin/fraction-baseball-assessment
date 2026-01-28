@@ -6,7 +6,7 @@ A full-stack application for viewing and managing baseball player statistics wit
 
 - **Modern Landing Page**: Animated hero section with feature highlights
 - **Player List**: View career statistics with thumbnail images
-- **Sorting**: Sort by hits or home runs (ascending/descending)
+- **Sorting**: Sort by any column (name, position, hits, HR, AVG, RBI, OPS)
 - **Pagination**: Server-side pagination for efficient data loading
 - **AI Descriptions**: Click on any player to see an AI-generated description (powered by Gemini)
 - **Player Images**: Photos from Wikimedia Commons with proper attribution (CC-licensed)
@@ -91,7 +91,7 @@ pnpm dev
 
 - `page` - Page number (default: 1)
 - `limit` - Items per page (default: 20, max: 100)
-- `sort` - Sort field: `hits`, `home_runs`, `player_name`, `avg`, `games`
+- `sort` - Sort field: `hits`, `home_runs`, `player_name`, `avg`, `games`, `rbi`, `ops`, `position`
 - `order` - Sort order: `asc` or `desc`
 
 ## Testing

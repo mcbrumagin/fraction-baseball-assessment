@@ -1,6 +1,11 @@
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import { query } from '../db/pool.js';
 
+// Validate API key on module load
+if (!process.env.GEMINI_API_KEY) {
+  console.warn('Warning: GEMINI_API_KEY not set. AI descriptions will fail.');
+}
+
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || '');
 
 /**
@@ -14,8 +19,12 @@ const getTodayUTC = () => {
  * Generates a player description using Gemini AI
  */
 const generateFromGemini = async (player) => {
-  // TODO configurable model, or autoselect fast model
-  const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash' });
+  if (!process.env.GEMINI_API_KEY) {
+    throw new Error('GEMINI_API_KEY is not configured');
+  }
+  
+  const modelName = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+  const model = genAI.getGenerativeModel({ model: modelName });
   
   const prompt = `Write a brief, engaging 2-3 paragraph description of the baseball player ${player.player_name}. 
 Aim for 2-4 sentences per paragraph, and no more than 150 words total (unless absolutely necessary).

@@ -677,6 +677,16 @@ dialog[open] article {
   font-style: italic;
 }
 
+/* Edit error */
+.edit-error {
+  color: #ff6b6b;
+  background: rgba(255, 107, 107, 0.1);
+  padding: 0.75rem;
+  border-radius: var(--pico-border-radius);
+  margin-top: 1rem;
+  margin-bottom: 0;
+}
+
 /* ========================================
    PLAYER IMAGES & AVATARS
    ======================================== */

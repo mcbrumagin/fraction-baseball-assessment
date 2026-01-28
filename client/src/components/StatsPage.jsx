@@ -118,7 +118,10 @@ function StatsPage() {
     setEditingPlayer(player);
   };
 
+  const [saveError, setSaveError] = useState(null);
+
   const handleEditSave = async (updatedPlayer) => {
+    setSaveError(null);
     try {
       const response = await fetch(`/api/players/${updatedPlayer.id}`, {
         method: 'PUT',
@@ -133,7 +136,7 @@ function StatsPage() {
       setEditingPlayer(null);
       fetchPlayers();
     } catch (err) {
-      alert('Error updating player: ' + err.message);
+      setSaveError(err.message);
     }
   };
 
@@ -202,8 +205,9 @@ function StatsPage() {
         {editingPlayer && (
           <EditModal
             player={editingPlayer}
-            onClose={() => setEditingPlayer(null)}
+            onClose={() => { setEditingPlayer(null); setSaveError(null); }}
             onSave={handleEditSave}
+            error={saveError}
           />
         )}
       </main>
