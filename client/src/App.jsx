@@ -75,6 +75,7 @@ function App() {
 
   const handleEditSave = async (updatedPlayer) => {
     try {
+      // NOTE: Changes are saved locally. The external data source does not appear to support updates.
       const response = await fetch(`/api/players/${updatedPlayer.id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },

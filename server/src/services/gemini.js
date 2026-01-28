@@ -14,10 +14,14 @@ const getTodayUTC = () => {
  * Generates a player description using Gemini AI
  */
 const generateFromGemini = async (player) => {
-  const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
+  // TODO configurable model, or autoselect fast model
+  const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash' });
   
   const prompt = `Write a brief, engaging 2-3 paragraph description of the baseball player ${player.player_name}. 
-Include information about their career achievements based on these statistics:
+Aim for 2-4 sentences per paragraph, and no more than 150 words total (unless absolutely necessary).
+Focus on what makes this player notable and their place in baseball history. 
+Keep the tone informative but accessible to casual fans.
+Optionally, include information about their career achievements based on these statistics:
 - Position: ${player.position}
 - Games Played: ${player.games}
 - Hits: ${player.hits}
@@ -25,14 +29,10 @@ Include information about their career achievements based on these statistics:
 - Batting Average: ${player.avg}
 - RBIs: ${player.rbi}
 - OPS: ${player.ops}
-
-Focus on what makes this player notable and their place in baseball history. 
-Keep the tone informative but accessible to casual fans.
 Do not make up specific dates or events that aren't clearly implied by the statistics.`;
 
   const result = await model.generateContent(prompt);
-  const response = await result.response;
-  return response.text();
+  return result.response.text();
 };
 
 /**

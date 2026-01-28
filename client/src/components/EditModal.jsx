@@ -220,10 +220,6 @@ function EditModal({ player, onClose, onSave }) {
             <button type="submit">Save Changes</button>
           </footer>
         </form>
-
-        <small style={{ color: 'var(--pico-muted-color)', display: 'block', marginTop: '1rem' }}>
-          Note: Changes are saved locally. The external data source does not support updates.
-        </small>
       </article>
     </dialog>
   );
