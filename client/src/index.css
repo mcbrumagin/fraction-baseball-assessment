@@ -545,3 +545,82 @@ dialog[open] article {
   color: var(--pico-muted-color);
   font-style: italic;
 }
+
+/* ========================================
+   PLAYER IMAGES & AVATARS
+   ======================================== */
+
+/* Table thumbnail */
+.player-thumbnail {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--pico-muted-border-color);
+}
+
+/* Fallback avatar in table */
+.player-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent-gradient);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+/* Modal player header with image */
+.player-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.player-header-info h2 {
+  margin-bottom: 0.25rem;
+}
+
+.player-header-info p {
+  margin-bottom: 0;
+}
+
+/* Large image in modal */
+.player-image-large {
+  width: 120px;
+  height: 120px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 3px solid var(--pico-muted-border-color);
+  flex-shrink: 0;
+}
+
+/* Large fallback avatar in modal */
+.player-avatar-large {
+  width: 120px;
+  height: 120px;
+  border-radius: 12px;
+  background: var(--accent-gradient);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 2.5rem;
+  flex-shrink: 0;
+}
+
+/* Image attribution */
+.image-attribution {
+  font-size: 0.75rem;
+  color: var(--pico-muted-color);
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.image-attribution a {
+  color: var(--pico-muted-color);
+}

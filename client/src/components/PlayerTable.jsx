@@ -10,11 +10,21 @@ function PlayerTable({ players, sort, onSort, onPlayerClick, onEditClick }) {
     return classes.join(' ');
   };
 
+  // Generate initials for fallback avatar
+  const getInitials = (name) => {
+    const parts = name.split(' ');
+    if (parts.length >= 2) {
+      return parts[0][0] + parts[1][0];
+    }
+    return name.substring(0, 2).toUpperCase();
+  };
+
   return (
     <figure>
       <table role="grid">
         <thead>
           <tr>
+            <th style={{ width: '50px' }}></th>
             <th>Name</th>
             <th>Pos</th>
             <th 
@@ -41,6 +51,19 @@ function PlayerTable({ players, sort, onSort, onPlayerClick, onEditClick }) {
               key={player.id}
               onClick={() => onPlayerClick(player)}
             >
+              <td>
+                {player.thumbnail_url ? (
+                  <img 
+                    src={player.thumbnail_url} 
+                    alt={player.player_name}
+                    className="player-thumbnail"
+                  />
+                ) : (
+                  <div className="player-avatar">
+                    {getInitials(player.player_name)}
+                  </div>
+                )}
+              </td>
               <td><strong>{player.player_name}</strong></td>
               <td>{player.position}</td>
               <td>{player.hits?.toLocaleString()}</td>

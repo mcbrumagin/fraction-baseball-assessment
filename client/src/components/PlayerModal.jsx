@@ -53,6 +53,15 @@ function PlayerModal({ player, onClose }) {
 
   const cacheLabel = getCacheLabel();
 
+  // Generate initials for fallback avatar
+  const getInitials = (name) => {
+    const parts = name.split(' ');
+    if (parts.length >= 2) {
+      return parts[0][0] + parts[1][0];
+    }
+    return name.substring(0, 2).toUpperCase();
+  };
+
   return (
     <dialog open ref={dialogRef} onClick={handleBackdropClick}>
       <article>
@@ -62,8 +71,23 @@ function PlayerModal({ player, onClose }) {
             rel="prev" 
             onClick={onClose}
           ></button>
-          <h2>{player.player_name}</h2>
-          <p><em>{player.position}</em></p>
+          <div className="player-header">
+            {player.image_url ? (
+              <img 
+                src={player.image_url} 
+                alt={player.player_name}
+                className="player-image-large"
+              />
+            ) : (
+              <div className="player-avatar-large">
+                {getInitials(player.player_name)}
+              </div>
+            )}
+            <div className="player-header-info">
+              <h2>{player.player_name}</h2>
+              <p><em>{player.position}</em></p>
+            </div>
+          </div>
         </header>
 
         <div className="stats-grid">
@@ -136,6 +160,16 @@ function PlayerModal({ player, onClose }) {
           <p style={{ color: 'var(--pico-del-color)' }}>{error}</p>
         ) : (
           <p className="description">{description?.description}</p>
+        )}
+
+        {/* Image attribution */}
+        {player.source_page && (
+          <p className="image-attribution">
+            Photo: <a href={player.source_page} target="_blank" rel="noopener noreferrer">
+              Wikimedia Commons
+            </a>
+            {player.license && ` (${player.license})`}
+          </p>
         )}
 
         <footer>

@@ -1,22 +1,25 @@
 # Baseball Player Stats
 
-A full-stack application for viewing and managing baseball player statistics with AI-generated player descriptions.
+A full-stack application for viewing and managing baseball player statistics with AI-generated player descriptions and player photos from Wikimedia Commons.
 
 ## Features
 
-- **Player List**: View career statistics for legendary baseball players
+- **Modern Landing Page**: Animated hero section with feature highlights
+- **Player List**: View career statistics with thumbnail images
 - **Sorting**: Sort by hits or home runs (ascending/descending)
 - **Pagination**: Server-side pagination for efficient data loading
 - **AI Descriptions**: Click on any player to see an AI-generated description (powered by Gemini)
+- **Player Images**: Photos from Wikimedia Commons with proper attribution (CC-licensed)
 - **Edit Players**: Modify player statistics locally
 - **Caching**: Daily caching of AI descriptions with fallback to stale cache
 
 ## Tech Stack
 
-- **Frontend**: React + Vite + Pico CSS
+- **Frontend**: React + Vite + React Router + Pico CSS
 - **Backend**: Node.js + Fastify
 - **Database**: PostgreSQL
 - **AI**: Google Gemini API
+- **Images**: Wikimedia Commons API
 - **Infrastructure**: Docker Compose
 
 ## Getting Started
@@ -77,9 +80,10 @@ pnpm dev
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| GET | `/api/players` | List players (paginated) |
-| GET | `/api/players/:id` | Get single player |
+| GET | `/api/players` | List players with images (paginated) |
+| GET | `/api/players/:id` | Get single player with image |
 | GET | `/api/players/:id/description` | Get AI description |
+| GET | `/api/players/:id/image` | Get or fetch player image |
 | PUT | `/api/players/:id` | Update player stats |
 | GET | `/api/health` | Health check |
 
@@ -103,6 +107,14 @@ pnpm test
 
 The database is seeded once on first startup from the external API (https://api.hirefraction.com/api/test/baseball). This is a one-time operation since the external API is read-only.
 
+### Player Images
+
+- Images are fetched asynchronously from Wikimedia Commons after server startup
+- Uses the MediaWiki API to search for player photos
+- Stores thumbnail URLs (100px) and full-size URLs
+- Includes attribution, license info, and source links
+- Falls back to styled initials avatar when no image is available
+
 ### Player Edits
 
 Edits made through the UI are saved locally to PostgreSQL. The external API does not support updates, so changes persist only in our database.
@@ -119,3 +131,7 @@ Edits made through the UI are saved locally to PostgreSQL. The external API does
 The external API has some mislabeled fields:
 - `"third baseman"` actually contains triples (3B)
 - `"Caught stealing"` can be `"--"` for missing data
+
+## License
+
+Player images are sourced from Wikimedia Commons under various Creative Commons licenses. Attribution is displayed in the player detail modal.

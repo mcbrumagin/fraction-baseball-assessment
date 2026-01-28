@@ -3,6 +3,7 @@ import Fastify from 'fastify';
 import cors from '@fastify/cors';
 import { initDb, getPool } from './db/pool.js';
 import { seedDatabase } from './services/seeder.js';
+import { seedPlayerImages } from './services/wikimedia.js';
 import playerRoutes from './routes/players.js';
 
 const fastify = Fastify({
@@ -35,6 +36,12 @@ const start = async () => {
     
     await fastify.listen({ port, host });
     fastify.log.info(`Server running on http://${host}:${port}`);
+    
+    // Start background image seeding after server is running
+    // This runs asynchronously and won't block the server
+    seedPlayerImages().catch(err => {
+      fastify.log.error('Image seeding error:', err);
+    });
   } catch (err) {
     fastify.log.error(err);
     process.exit(1);
