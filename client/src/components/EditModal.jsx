@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 function EditModal({ player, onClose, onSave }) {
+  const dialogRef = useRef(null);
   const [formData, setFormData] = useState({
     position: player.position || '',
     games: player.games || 0,
@@ -21,6 +22,22 @@ function EditModal({ player, onClose, onSave }) {
     ops: player.ops || 0,
   });
 
+  // Close on click outside (backdrop click)
+  const handleBackdropClick = (e) => {
+    if (e.target === dialogRef.current) {
+      onClose();
+    }
+  };
+
+  // Close on Escape key
+  useEffect(() => {
+    const handleEscape = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', handleEscape);
+    return () => document.removeEventListener('keydown', handleEscape);
+  }, [onClose]);
+
   const handleChange = (e) => {
     const { name, value, type } = e.target;
     setFormData(prev => ({
@@ -35,7 +52,7 @@ function EditModal({ player, onClose, onSave }) {
   };
 
   return (
-    <dialog open>
+    <dialog open ref={dialogRef} onClick={handleBackdropClick}>
       <article>
         <header>
           <button 
@@ -220,6 +237,10 @@ function EditModal({ player, onClose, onSave }) {
             <button type="submit">Save Changes</button>
           </footer>
         </form>
+
+        <small className="edit-note">
+          Note: Changes are saved locally. The external data source does not support updates.
+        </small>
       </article>
     </dialog>
   );

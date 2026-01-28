@@ -1,9 +1,10 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 function PlayerModal({ player, onClose }) {
   const [description, setDescription] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const dialogRef = useRef(null);
 
   useEffect(() => {
     const fetchDescription = async () => {
@@ -27,6 +28,22 @@ function PlayerModal({ player, onClose }) {
     fetchDescription();
   }, [player.id]);
 
+  // Close on click outside (backdrop click)
+  const handleBackdropClick = (e) => {
+    if (e.target === dialogRef.current) {
+      onClose();
+    }
+  };
+
+  // Close on Escape key
+  useEffect(() => {
+    const handleEscape = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', handleEscape);
+    return () => document.removeEventListener('keydown', handleEscape);
+  }, [onClose]);
+
   const getCacheLabel = () => {
     if (!description) return null;
     if (description.stale) return { text: 'Cached (stale)', class: 'stale' };
@@ -37,7 +54,7 @@ function PlayerModal({ player, onClose }) {
   const cacheLabel = getCacheLabel();
 
   return (
-    <dialog open>
+    <dialog open ref={dialogRef} onClick={handleBackdropClick}>
       <article>
         <header>
           <button 
@@ -102,7 +119,14 @@ function PlayerModal({ player, onClose }) {
 
         <hr />
 
-        <h3>About</h3>
+        <div className="about-header">
+          <h3>About</h3>
+          {!loading && !error && cacheLabel && (
+            <span className={`cache-indicator ${cacheLabel.class}`}>
+              {cacheLabel.text}
+            </span>
+          )}
+        </div>
         
         {loading ? (
           <div className="loading">
@@ -111,14 +135,7 @@ function PlayerModal({ player, onClose }) {
         ) : error ? (
           <p style={{ color: 'var(--pico-del-color)' }}>{error}</p>
         ) : (
-          <>
-            {cacheLabel && (
-              <span className={`cache-indicator ${cacheLabel.class}`}>
-                {cacheLabel.text}
-              </span>
-            )}
-            <p className="description">{description?.description}</p>
-          </>
+          <p className="description">{description?.description}</p>
         )}
 
         <footer>
