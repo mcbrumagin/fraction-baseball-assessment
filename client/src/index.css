@@ -343,8 +343,28 @@
    STATS PAGE STYLES
    ======================================== */
 
+.stats-page-wrapper {
+  min-height: 100vh;
+  background: var(--hero-bg);
+  position: relative;
+}
+
+.stats-page-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 60%;
+  height: 100%;
+  background: radial-gradient(ellipse at top right, rgba(102, 126, 234, 0.1) 0%, transparent 60%);
+  pointer-events: none;
+}
+
 .stats-page {
   padding-top: 2rem;
+  padding-bottom: 3rem;
+  position: relative;
+  z-index: 1;
 }
 
 .stats-header {
@@ -353,29 +373,72 @@
 
 .stats-header h1 {
   margin-bottom: 0.25rem;
+  color: white;
 }
 
 .stats-header p {
-  color: var(--pico-muted-color);
+  color: rgba(255, 255, 255, 0.7);
   margin-bottom: 0;
 }
 
 .back-link {
   display: inline-block;
   margin-bottom: 1rem;
-  color: var(--pico-primary);
+  color: rgba(255, 255, 255, 0.8);
   text-decoration: none;
   font-weight: 500;
-  transition: transform 0.2s ease;
+  transition: all 0.2s ease;
 }
 
 .back-link:hover {
   transform: translateX(-3px);
+  color: white;
+}
+
+/* Error card */
+.error-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.error-card p {
+  color: #ff6b6b;
 }
 
 /* Table improvements for stats */
-table {
+.players-table {
   font-size: 0.9rem;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.players-table thead {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.players-table th {
+  color: rgba(255, 255, 255, 0.9);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.players-table td {
+  color: rgba(255, 255, 255, 0.85);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.players-table td strong {
+  color: white;
+}
+
+/* Avatar cell - no padding to prevent squishing */
+.avatar-cell {
+  width: 50px;
+  padding: 0.5rem !important;
+  text-align: center;
 }
 
 th {
@@ -384,22 +447,55 @@ th {
 }
 
 th.sortable:hover {
-  background-color: var(--pico-secondary-hover-background);
+  background-color: rgba(255, 255, 255, 0.15);
 }
 
 th.sorted {
-  background-color: var(--pico-primary-background);
-  color: var(--pico-primary-inverse);
+  background: var(--accent-gradient);
+  color: white;
 }
 
 /* Player row hover */
-tbody tr {
+.players-table tbody tr {
   cursor: pointer;
   transition: background-color 0.15s ease;
 }
 
-tbody tr:hover {
-  background-color: var(--pico-secondary-hover-background);
+.players-table tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Pagination for dark theme */
+.stats-page .pagination {
+  color: white;
+}
+
+.stats-page .pagination button {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.stats-page .pagination button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.stats-page .pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Edit button in dark theme */
+.players-table button.outline {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.3);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.players-table button.outline:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.5);
+  color: white;
 }
 
 /* Modal improvements */
@@ -420,8 +516,8 @@ dialog article {
 .spinner {
   width: 40px;
   height: 40px;
-  border: 4px solid var(--pico-secondary);
-  border-top-color: var(--pico-primary);
+  border: 4px solid rgba(255, 255, 255, 0.2);
+  border-top-color: #667eea;
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }

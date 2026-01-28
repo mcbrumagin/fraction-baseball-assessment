@@ -19,7 +19,7 @@ export default async function playerRoutes(fastify) {
     } = request.query;
     
     // Validate sort column to prevent SQL injection
-    const validSortColumns = ['hits', 'home_runs', 'player_name', 'avg', 'games'];
+    const validSortColumns = ['hits', 'home_runs', 'player_name', 'avg', 'games', 'rbi', 'ops', 'position'];
     const sortColumn = validSortColumns.includes(sort) ? sort : 'hits';
     const sortOrder = order.toLowerCase() === 'asc' ? 'ASC' : 'DESC';
     

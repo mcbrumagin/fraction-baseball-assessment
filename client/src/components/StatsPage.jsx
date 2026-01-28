@@ -94,71 +94,73 @@ function StatsPage() {
   };
 
   return (
-    <main className="container stats-page">
-      <header className="stats-header">
-        <Link to="/" className="back-link">← Back to Home</Link>
-        <div>
-          <h1>Player Statistics</h1>
-          <p>Career statistics for legendary baseball players</p>
-        </div>
-      </header>
-
-      {error && (
-        <article aria-label="Error">
-          <p style={{ color: 'var(--pico-del-color)' }}>{error}</p>
-          <button onClick={fetchPlayers}>Retry</button>
-        </article>
-      )}
-
-      {loading ? (
-        <div className="loading">
-          <div className="spinner" aria-label="Loading"></div>
-        </div>
-      ) : (
-        <>
-          <PlayerTable
-            players={players}
-            sort={sort}
-            onSort={handleSort}
-            onPlayerClick={handlePlayerClick}
-            onEditClick={handleEditClick}
-          />
-
-          <div className="pagination">
-            <button
-              onClick={() => handlePageChange(pagination.page - 1)}
-              disabled={pagination.page <= 1}
-            >
-              Previous
-            </button>
-            <span>
-              Page {pagination.page} of {pagination.totalPages}
-            </span>
-            <button
-              onClick={() => handlePageChange(pagination.page + 1)}
-              disabled={pagination.page >= pagination.totalPages}
-            >
-              Next
-            </button>
+    <div className="stats-page-wrapper">
+      <main className="container stats-page">
+        <header className="stats-header">
+          <Link to="/" className="back-link">← Back to Home</Link>
+          <div>
+            <h1>Player Statistics</h1>
+            <p>Career statistics for legendary baseball players</p>
           </div>
-        </>
-      )}
+        </header>
 
-      {selectedPlayer && (
-        <PlayerModal
-          player={selectedPlayer}
-          onClose={() => setSelectedPlayer(null)}
-        />
-      )}
+        {error && (
+          <article aria-label="Error" className="error-card">
+            <p>{error}</p>
+            <button onClick={fetchPlayers}>Retry</button>
+          </article>
+        )}
 
-      {editingPlayer && (
-        <EditModal
-          player={editingPlayer}
-          onClose={() => setEditingPlayer(null)}
-          onSave={handleEditSave}
-        />
-      )}
-    </main>
+        {loading ? (
+          <div className="loading">
+            <div className="spinner" aria-label="Loading"></div>
+          </div>
+        ) : (
+          <>
+            <PlayerTable
+              players={players}
+              sort={sort}
+              onSort={handleSort}
+              onPlayerClick={handlePlayerClick}
+              onEditClick={handleEditClick}
+            />
+
+            <div className="pagination">
+              <button
+                onClick={() => handlePageChange(pagination.page - 1)}
+                disabled={pagination.page <= 1}
+              >
+                Previous
+              </button>
+              <span>
+                Page {pagination.page} of {pagination.totalPages}
+              </span>
+              <button
+                onClick={() => handlePageChange(pagination.page + 1)}
+                disabled={pagination.page >= pagination.totalPages}
+              >
+                Next
+              </button>
+            </div>
+          </>
+        )}
+
+        {selectedPlayer && (
+          <PlayerModal
+            player={selectedPlayer}
+            onClose={() => setSelectedPlayer(null)}
+          />
+        )}
+
+        {editingPlayer && (
+          <EditModal
+            player={editingPlayer}
+            onClose={() => setEditingPlayer(null)}
+            onSave={handleEditSave}
+          />
+        )}
+      </main>
+    </div>
   );
 }
 

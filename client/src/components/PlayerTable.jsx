@@ -21,12 +21,22 @@ function PlayerTable({ players, sort, onSort, onPlayerClick, onEditClick }) {
 
   return (
     <figure>
-      <table role="grid">
+      <table role="grid" className="players-table">
         <thead>
           <tr>
-            <th style={{ width: '50px' }}></th>
-            <th>Name</th>
-            <th>Pos</th>
+            <th className="avatar-cell"></th>
+            <th 
+              className={getColumnClass('player_name')}
+              onClick={() => onSort('player_name')}
+            >
+              Name{getSortIndicator('player_name')}
+            </th>
+            <th 
+              className={getColumnClass('position')}
+              onClick={() => onSort('position')}
+            >
+              Pos{getSortIndicator('position')}
+            </th>
             <th 
               className={getColumnClass('hits')}
               onClick={() => onSort('hits')}
@@ -39,9 +49,24 @@ function PlayerTable({ players, sort, onSort, onPlayerClick, onEditClick }) {
             >
               HR{getSortIndicator('home_runs')}
             </th>
-            <th>AVG</th>
-            <th>RBI</th>
-            <th>OPS</th>
+            <th 
+              className={getColumnClass('avg')}
+              onClick={() => onSort('avg')}
+            >
+              AVG{getSortIndicator('avg')}
+            </th>
+            <th 
+              className={getColumnClass('rbi')}
+              onClick={() => onSort('rbi')}
+            >
+              RBI{getSortIndicator('rbi')}
+            </th>
+            <th 
+              className={getColumnClass('ops')}
+              onClick={() => onSort('ops')}
+            >
+              OPS{getSortIndicator('ops')}
+            </th>
             <th>Actions</th>
           </tr>
         </thead>
@@ -51,7 +76,7 @@ function PlayerTable({ players, sort, onSort, onPlayerClick, onEditClick }) {
               key={player.id}
               onClick={() => onPlayerClick(player)}
             >
-              <td>
+              <td className="avatar-cell">
                 {player.thumbnail_url ? (
                   <img 
                     src={player.thumbnail_url} 
@@ -73,7 +98,7 @@ function PlayerTable({ players, sort, onSort, onPlayerClick, onEditClick }) {
               <td>{Number(player.ops)?.toFixed(3)}</td>
               <td>
                 <button 
-                  className="outline secondary"
+                  className="outline"
                   onClick={(e) => onEditClick(player, e)}
                   style={{ padding: '0.25rem 0.5rem', fontSize: '0.8rem' }}
                 >

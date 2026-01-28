@@ -2,89 +2,11 @@ import { query } from '../db/pool.js';
 
 const WIKIMEDIA_API = 'https://commons.wikimedia.org/w/api.php';
 
-// TODO can we avoid this explicit map and make a more clever search optimization? +baseball for example?
-// Map of abbreviated names to full names for better search results
-const PLAYER_NAME_MAP = {
-  'B Bonds': 'Barry Bonds',
-  'H Aaron': 'Hank Aaron',
-  'B Ruth': 'Babe Ruth',
-  'A Pujols': 'Albert Pujols',
-  'A Rodriguez': 'Alex Rodriguez',
-  'W Mays': 'Willie Mays',
-  'K Griffey': 'Ken Griffey Jr',
-  'J Thome': 'Jim Thome',
-  'S Sosa': 'Sammy Sosa',
-  'F Robinson': 'Frank Robinson',
-  'M McGwire': 'Mark McGwire',
-  'H Killebrew': 'Harmon Killebrew',
-  'R Palmeiro': 'Rafael Palmeiro',
-  'R Jackson': 'Reggie Jackson',
-  'M Ramirez': 'Manny Ramirez',
-  'M Schmidt': 'Mike Schmidt',
-  'D Ortiz': 'David Ortiz',
-  'M Mantle': 'Mickey Mantle',
-  'J Foxx': 'Jimmie Foxx',
-  'W McCovey': 'Willie McCovey',
-  'F Thomas': 'Frank Thomas',
-  'T Williams': 'Ted Williams',
-  'E Banks': 'Ernie Banks',
-  'E Mathews': 'Eddie Mathews',
-  'M Ott': 'Mel Ott',
-  'G Sheffield': 'Gary Sheffield',
-  'M Cabrera': 'Miguel Cabrera',
-  'E Murray': 'Eddie Murray',
-  'F McGriff': 'Fred McGriff',
-  'L Gehrig': 'Lou Gehrig',
-  'A Beltr?': 'Adrian Beltre',
-  'W Stargell': 'Willie Stargell',
-  'S Musial': 'Stan Musial',
-  'C Delgado': 'Carlos Delgado',
-  'C Jones': 'Chipper Jones',
-  'D Winfield': 'Dave Winfield',
-  'A Dunn': 'Adam Dunn',
-  'J Canseco': 'Jose Canseco',
-  'N Cruz': 'Nelson Cruz',
-  'C Yastrzemski': 'Carl Yastrzemski',
-  'V Guerrero': 'Vladimir Guerrero',
-  'J Bagwell': 'Jeff Bagwell',
-  'D Kingman': 'Dave Kingman',
-  'J Giambi': 'Jason Giambi',
-  'P Konerko': 'Paul Konerko',
-  'A Dawson': 'Andre Dawson',
-  'C Beltr?n': 'Carlos Beltran',
-  'J Gonzalez': 'Juan Gonzalez',
-  'A Jones': 'Andruw Jones',
-  'C Ripken Jr.': 'Cal Ripken Jr',
-  'M Piazza': 'Mike Piazza',
-  'B Williams': 'Bernie Williams',
-  'I Suzuki': 'Ichiro Suzuki',
-  'P Rose': 'Pete Rose',
-  'J DiMaggio': 'Joe DiMaggio',
-  'Y Berra': 'Yogi Berra',
-  'R Braun': 'Ryan Braun',
-  'G Stanton': 'Giancarlo Stanton',
-  'T Helton': 'Todd Helton',
-  'R Kiner': 'Ralph Kiner',
-  'L Berkman': 'Lance Berkman',
-  'L Walker': 'Larry Walker',
-  'L Gonzalez': 'Luis Gonzalez',
-  'T Hunter': 'Torii Hunter',
-  'J Mize': 'Johnny Mize',
-};
-
-/**
- * Get full player name for search
- */
-const getFullPlayerName = (abbrevName) => {
-  return PLAYER_NAME_MAP[abbrevName] || abbrevName;
-};
-
 /**
  * Search Wikimedia Commons for player images
  */
 const searchPlayerImage = async (playerName) => {
-  const fullName = getFullPlayerName(playerName);
-  const searchQuery = `${fullName} baseball`; // TODO try unmapped name + "baseball player"?
+  const searchQuery = `${playerName} baseball player`;
   
   const searchUrl = new URL(WIKIMEDIA_API);
   searchUrl.searchParams.set('action', 'query');
