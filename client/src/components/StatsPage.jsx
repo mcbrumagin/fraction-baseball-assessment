@@ -86,16 +86,38 @@ function StatsPage() {
     }
   }, [selectedPlayerId]);
 
+  // Client-side computed fields that can't be sorted on the server
+  const clientSortFields = ['hits_per_game'];
+
   useEffect(() => {
-    fetchPlayers();
+    // Only refetch if sorting by a server-side field
+    if (!clientSortFields.includes(sort.field)) {
+      fetchPlayers();
+    }
   }, [pagination.page, sort]);
+
+  // Sort players client-side for computed fields
+  const sortedPlayers = useMemo(() => {
+    if (!clientSortFields.includes(sort.field)) {
+      return players;
+    }
+    
+    return [...players].sort((a, b) => {
+      const aValue = a.games > 0 ? a.hits / a.games : 0;
+      const bValue = b.games > 0 ? b.hits / b.games : 0;
+      return sort.order === 'desc' ? bValue - aValue : aValue - bValue;
+    });
+  }, [players, sort]);
 
   const handleSort = (field) => {
     setSort(prev => ({
       field,
       order: prev.field === field && prev.order === 'desc' ? 'asc' : 'desc'
     }));
-    setPagination(prev => ({ ...prev, page: 1 }));
+    // Only reset page for server-side sorts
+    if (!clientSortFields.includes(field)) {
+      setPagination(prev => ({ ...prev, page: 1 }));
+    }
   };
 
   const handlePageChange = (newPage) => {
@@ -168,7 +190,7 @@ function StatsPage() {
         ) : (
           <>
             <PlayerTable
-              players={players}
+              players={sortedPlayers}
               sort={sort}
               onSort={handleSort}
               onPlayerClick={handlePlayerClick}

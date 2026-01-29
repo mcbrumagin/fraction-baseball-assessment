@@ -149,6 +149,10 @@ function PlayerModal({ player, onClose }) {
             <div className="label">Doubles</div>
             <div className="value">{player.doubles?.toLocaleString()}</div>
           </div>
+          <div className="stat-item">
+            <div className="label">Hits/Game</div>
+            <div className="value">{player.games > 0 ? (player.hits / player.games).toFixed(3) : '0.000'}</div>
+          </div>
         </div>
 
         <hr />

@@ -164,16 +164,23 @@ export default async function playerRoutes(fastify) {
     
     for (const field of allowedFields) {
       if (updates[field] !== undefined) {
-        const value = updates[field];
+        let value = updates[field];
         
-        // Type validation
+        // Coerce numeric strings to numbers
+        if (numericFields.includes(field) || decimalFields.includes(field)) {
+          if (typeof value === 'string') {
+            value = numericFields.includes(field) ? parseInt(value, 10) : parseFloat(value);
+          }
+        }
+        
+        // Type validation - only check type and non-negativity
         if (numericFields.includes(field)) {
-          if (typeof value !== 'number' || !Number.isInteger(value) || value < 0) {
+          if (typeof value !== 'number' || !Number.isInteger(value) || value < 0 || isNaN(value)) {
             return reply.status(400).send({ error: `${field} must be a non-negative integer` });
           }
         } else if (decimalFields.includes(field)) {
-          if (typeof value !== 'number' || isNaN(value) || value < 0 || value > 2) {
-            return reply.status(400).send({ error: `${field} must be a number between 0 and 2` });
+          if (typeof value !== 'number' || isNaN(value) || value < 0) {
+            return reply.status(400).send({ error: `${field} must be a non-negative number` });
           }
         } else if (stringFields.includes(field)) {
           if (typeof value !== 'string' || value.length > 10) {

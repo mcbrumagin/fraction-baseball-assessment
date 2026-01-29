@@ -228,6 +228,7 @@ function EditModal({ player, onClose, onSave, error }) {
                 step="0.001"
               />
             </label>
+
           </div>
 
           {error && (

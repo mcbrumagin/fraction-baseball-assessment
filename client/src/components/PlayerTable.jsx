@@ -67,6 +67,12 @@ function PlayerTable({ players, sort, onSort, onPlayerClick, onEditClick }) {
             >
               OPS{getSortIndicator('ops')}
             </th>
+            <th 
+              className={getColumnClass('hits_per_game')}
+              onClick={() => onSort('hits_per_game')}
+            >
+              H/G{getSortIndicator('hits_per_game')}
+            </th>
             <th>Actions</th>
           </tr>
         </thead>
@@ -96,6 +102,7 @@ function PlayerTable({ players, sort, onSort, onPlayerClick, onEditClick }) {
               <td>{Number(player.avg)?.toFixed(3)}</td>
               <td>{player.rbi?.toLocaleString()}</td>
               <td>{Number(player.ops)?.toFixed(3)}</td>
+              <td>{player.games > 0 ? (player.hits / player.games).toFixed(3) : '0.000'}</td>
               <td>
                 <button 
                   className="outline"
